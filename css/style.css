@@ -1,0 +1,969 @@
+/* SLIPPAGEZERO - MAIN STYLESHEET */
+
+/* Импорт шрифта Archivo */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
+/* WHY US POSITIONING VARIABLES */
+
+/* ============================================================================
+   1. RESET & BASE STYLES
+   ============================================================================ */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Цветовая схема */
+  --bg: #050505;
+  --fg: #e8e8e8;
+  --muted: #a8a8a8;
+  --accent: #00FF62;
+  --accent-2: #00E676;
+  --shadow: 0 8px 32px rgba(0,255,153,.4);
+  
+  /* WHY US BLOCK POSITIONS */
+  --why-block-1-top: -120px;    /* Proprietary HFT infrastructure */
+  --why-block-2-top: 60px;     /* Team of traders, quants */
+  --why-block-3-top: 250px;    /* Reliable track record */
+  --why-block-4-top: 430px;    /* Tailor-made solutions */
+  --why-block-5-top: 580px;    /* We combine technology */
+  
+  --why-block-1-right: -15%;   /* Proprietary HFT infrastructure */
+  --why-block-2-right: -130%;   /* Team of traders, quants */
+  --why-block-3-right: -190%;  /* Reliable track record */
+  --why-block-4-right: -199%;  /* Tailor-made solutions */
+  --why-block-5-right: -215%;  /* We combine technology */
+  
+  --why-title-transform-x: 400px;
+  
+  /* ABOUT US SECTION SETTINGS */
+  --about-logo-size: 60%;           /* Размер логотипа (60% = меньше, 100% = больше) */
+  --about-logo-height: 180px;       /* Высота контейнера логотипа (ТОЛЬКО ПОЛОЖИТЕЛЬНЫЕ!) */
+  --about-gap: 30px;                /* Отступ между логотипом и Values */
+  
+  --logo-move-right: 30px;           /* Сдвиг логотипа вправо (+) / влево (-) */
+  --logo-move-down: 70px;            /* Сдвиг логотипа вниз (+) / вверх (-) */
+  
+  --values-margin-top: 50px;         /* Сдвиг Values вверх/вниз (отрицательное = вверх) */
+  --values-margin-left: 150px;        /* Сдвиг Values влево/вправо */
+  
+  --values-title-x: 0px;             /* Заголовок "Values:" вправо(+)/влево(-) */
+  --values-title-y: 0px;             /* Заголовок "Values:" вниз(+)/вверх(-) */
+  
+  /* ТОЧНОЕ ПОЗИЦИОНИРОВАНИЕ КАЖДОГО ЭЛЕМЕНТА VALUES */
+  --transparency-x: -65px;            /* Transparency - сдвиг вправо(+)/влево(-) */
+  --transparency-y: 0px;            /* Transparency - сдвиг вниз(+)/вверх(-) */
+  --technology-x: -90px;              /* Technology - сдвиг вправо(+)/влево(-) */
+  --technology-y: 0px;              /* Technology - сдвиг вниз(+)/вверх(-) */
+  --partnership-x: -65px;             /* Partnership - сдвиг вправо(+)/влево(-) */
+  --partnership-y: 0px;             /* Partnership - сдвиг вниз(+)/вверх(-) */
+  --longterm-x: -90px;                /* Long-term vision - сдвиг вправо(+)/влево(-) */
+  --longterm-y: 0px;                /* Long-term vision - сдвиг вниз(+)/вверх(-) */
+  
+  /* РАЗМЕРЫ КОЛОНОК */
+  --about-left-column: 450px;       /* Ширина левой колонки (логотип) */
+  
+  /* ============================================================================
+     ПОЗИЦИОНИРОВАНИЕ ТЕКСТОВОГО БЛОКА ABOUT US
+     ============================================================================ */
+  /* ВЕСЬ ТЕКСТОВЫЙ БЛОК */
+  --about-text-x: -30px;              /* Весь текстовый блок вправо(+)/влево(-) */
+  --about-text-y: 90px;              /* Весь текстовый блок вниз(+)/вверх(-) */
+  
+  /* ОТДЕЛЬНЫЕ ЭЛЕМЕНТЫ ТЕКСТА */
+  --about-title-x: 0px;             /* Заголовок "About Us" вправо(+)/влево(-) */
+  --about-title-y: 0px;             /* Заголовок "About Us" вниз(+)/вверх(-) */
+  --about-desc-x: 0px;              /* Описание вправо(+)/влево(-) */
+  --about-desc-y: 0px;              /* Описание вниз(+)/вверх(-) */
+  --about-mission-x: 0px;           /* "Our Mission" блок вправо(+)/влево(-) */
+  --about-mission-y: 0px;           /* "Our Mission" блок вниз(+)/вверх(-) */
+  --about-approach-x: 0px;          /* "Our Approach" блок вправо(+)/влево(-) */
+  --about-approach-y: 0px;          /* "Our Approach" блок вниз(+)/вверх(-) */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  color: var(--fg);
+  font-family: Archivo, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+html {
+  background-color: #000000;
+}
+
+body {
+  background: transparent;
+}
+
+/* ============================================================================
+   2. LAYOUT - СЕКЦИИ
+   Фиксированная высота 1080px для идеального соответствия фонам 1920×1080
+   ============================================================================ */
+.section {
+  position: relative;
+  height: 1080px;
+  min-height: 1080px;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  box-sizing: border-box;
+  /* GPU ускорение */
+  will-change: transform;
+  contain: layout style paint;
+  transition: background-color 0.3s ease;
+}
+
+/* Фоновые изображения через ::before */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Идеальное соответствие размеру изображений 1920×1080 */
+  background-size: 1920px 1080px;
+  background-position: center center;
+  background-repeat: no-repeat;
+  opacity: 1;
+  z-index: -1;
+  transition: opacity 0.3s ease;
+}
+
+/* Градиентные переходы отключены - фоны отображаются без затемнения */
+.container {
+  max-width: 1400px;  /* Увеличили ширину контейнера */
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+  height: auto;
+}
+
+/* ============================================================================
+   3. TYPOGRAPHY
+   ============================================================================ */
+h1, h2, h3 {
+  margin: 0 0 12px;
+}
+
+h2 {
+  font-size: 34px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+p {
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.accent-text {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.title {
+  font-size: 52px;
+  font-weight: 900;
+  margin-top: 0;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8);
+  letter-spacing: -0.02em;
+}
+
+.title .accent {
+  color: #35fc03;
+  text-shadow: 0 0 8px rgba(0,230,118,.7), 0 0 18px rgba(0,230,118,.45), 0 0 26px rgba(0,230,118,.28);
+}
+
+.title .muted {
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,.8);
+}
+
+.subtitle {
+  max-width: 720px;
+  margin: 10px auto 28px;
+  text-shadow: 0 1px 4px rgba(0,0,0,.7);
+}
+
+/* ============================================================================
+   4. COMPONENTS
+   ============================================================================ */
+
+/* Logo */
+.logo {
+  width: 100px;
+  filter: drop-shadow(0 0 12px rgba(0,255,153,.5));
+}
+
+.top-logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+}
+.about-card{
+  display:grid;
+  grid-template-columns:var(--about-left-column) 1fr;  /* Используем переменную для ширины */
+  gap:50px;  /* Уменьшили для компактности */
+  padding:60px 80px;  /* Оптимизированные отступы */
+  min-height: 700px;  /* Увеличили высоту для большего формата */
+  border: none;
+  border-radius: 0;
+  /* Фоновое изображение about us */
+  background-image: url('../assets/about us.png'); /* Fallback */
+  background-image: url('../about us.webp');
+  background-size:  contain;  /* Заполняем весь контейнер для большего формата */
+  background-position: center center;  /* Центрируем изображение */
+  background-repeat: no-repeat;
+  box-shadow: none;
+}
+.about-logo-section{
+  display:flex;
+  flex-direction:column;
+  gap:var(--about-gap);  /* Используем переменную для отступа */
+}
+.about-logo-frame{
+  padding:30px;  /* Увеличили отступ */
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:var(--about-logo-height);  /* Используем переменную для высоты */
+}
+.about-logo-img{
+  max-width:var(--about-logo-size);  /* Используем переменную для размера */
+  height:auto;
+  filter: none;
+  /* ТОЧНОЕ ПОЗИЦИОНИРОВАНИЕ - МЕНЯЙ ПЕРЕМЕННЫЕ --logo-move-right и --logo-move-down */
+  transform: translate(var(--logo-move-right), var(--logo-move-down));
+}
+.about-values{
+  margin-top:var(--values-margin-top);  /* Используем переменную для вертикального сдвига */
+  margin-left:var(--values-margin-left); /* Используем переменную для горизонтального сдвига */
+}
+.about-values h3{
+  color:var(--accent);
+  font-size:18px;  /* Увеличили для лучшей читаемости */
+  margin-bottom:15px;
+  font-weight:600;
+  /* НЕЗАВИСИМОЕ ПОЗИЦИОНИРОВАНИЕ ЗАГОЛОВКА "Values:" */
+  position: relative;
+  transform: translate(var(--values-title-x), var(--values-title-y));
+}
+.values-list{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px 25px;  /* Увеличили расстояния для лучшей читаемости */
+  margin-left:65px;  /* Сдвигаем весь список Values вправо */
+}
+
+/* ИНДИВИДУАЛЬНОЕ ПОЗИЦИОНИРОВАНИЕ КАЖДОГО VALUES ЭЛЕМЕНТА */
+.value-transparency {
+  position: relative;  /* Важно для независимого позиционирования */
+  transform: translate(var(--transparency-x), var(--transparency-y));
+}
+.value-technology {
+  position: relative;  /* Важно для независимого позиционирования */
+  transform: translate(var(--technology-x), var(--technology-y));
+}
+.value-partnership {
+  position: relative;  /* Важно для независимого позиционирования */
+  transform: translate(var(--partnership-x), var(--partnership-y));
+}
+.value-longterm {
+  position: relative;  /* Важно для независимого позиционирования */
+  transform: translate(var(--longterm-x), var(--longterm-y));
+}
+.values-list span{
+  color:var(--muted);
+  font-size:14px;  /* Увеличили для лучшей читаемости */
+  padding-left:0;
+  position:relative;
+  line-height:1.3;
+}
+.about-content-section{
+  padding-left:0;
+  position:relative;
+  line-height:1.3;
+  /* ПОЗИЦИОНИРОВАНИЕ ВСЕГО ТЕКСТОВОГО БЛОКА */
+  transform: translate(var(--about-text-x), var(--about-text-y));
+}
+.about-content-section h2{
+  font-size:36px;  /* Увеличили для лучшей видимости */
+  margin-bottom:20px;
+  color:var(--fg);
+  font-weight:700;
+}
+
+/* ИНДИВИДУАЛЬНОЕ ПОЗИЦИОНИРОВАНИЕ КАЖДОГО ЭЛЕМЕНТА ABOUT US */
+.about-title {
+  position: relative;
+  transform: translate(var(--about-title-x), var(--about-title-y));
+}
+.about-desc {
+  position: relative;
+  transform: translate(var(--about-desc-x), var(--about-desc-y));
+}
+.about-mission-block {
+  position: relative;
+  transform: translate(var(--about-mission-x), var(--about-mission-y));
+}
+.about-approach-block {
+  position: relative;
+  transform: translate(var(--about-approach-x), var(--about-approach-y));
+}
+.about-description{
+  color:var(--accent);
+  font-size:15px;  /* Увеличили для лучшей читаемости */
+  line-height:1.6;
+  margin-bottom:2px;  /* Очень маленький отступ между абзацами основного текста */
+  font-weight:500;
+}
+
+/* Последний абзац основного текста должен иметь больший отступ перед Mission */
+.about-description:last-of-type {
+  margin-bottom:15px;  /* Уменьшили отступ чтобы поднять блоки Mission/Approach */
+}
+.about-mission,
+.about-approach{
+  margin-top:15px;     /* Уменьшили отступ сверху чтобы поднять текст */
+  margin-bottom:20px;  /* Уменьшили отступ снизу чтобы поднять Our Approach */
+}
+.about-mission h3,
+.about-approach h3{
+  color:var(--accent);
+  font-size:17px;  /* Увеличили для лучшей видимости */
+  margin-bottom:8px;
+  font-weight:600;
+}
+.about-mission p,
+.about-approach p{
+  color:var(--muted);
+  font-size:14px;  /* Увеличили для лучшей читаемости */
+  line-height:1.5;
+  margin:0 0 2px 0;  /* Очень маленький отступ между абзацами внутри блоков */
+}
+
+/* Последний абзац в каждом блоке не должен иметь отступ снизу */
+.about-mission p:last-child,
+.about-approach p:last-child{
+  margin-bottom:0;
+}
+@media (max-width: 900px) {
+  .about-card{
+    grid-template-columns:1fr;
+    gap:30px;
+    padding:30px;
+  }
+  .about-logo-section{
+    order:2;
+  }
+  .about-content-section{
+    order:1;
+  }
+}
+/* Buttons */
+.cta {
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #001e12;
+  font-weight: 700;
+  padding: 14px 28px;
+  border-radius: 999px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.5), 0 0 16px rgba(0,255,153,.18);
+  cursor: pointer;
+}
+
+.cta.linklike {
+  display: inline-block;
+}
+
+/* Hero CTA Button */
+.cta-button {
+  display: inline-block;
+  padding: 18px 40px;
+  background: var(--accent);
+  color: #000000;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 255, 153, 0.3);
+  transition: all 0.3s ease;
+  margin-top: 30px;
+  /* Настройки:
+     padding: 18px 40px;        - размер кнопки
+     font-size: 16px;           - размер текста
+     border-radius: 16px;       - скругление углов
+     margin-top: 30px;          - отступ сверху */
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 255, 153, 0.4);
+  background: var(--accent-2);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* Images */
+.title-image {
+  max-width: 850px;  /* Измени для точного размера: 700px, 800px, 900px */
+  width: 100%;
+  height: auto;
+  margin: 20px 0;
+}
+
+.cta-image {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  margin: 20px 0;
+  cursor: pointer;
+}
+
+
+/* ============================================================================
+   5. HERO SECTION
+   ============================================================================ */
+.hero {
+  flex-direction: column;
+  text-align: center;
+  justify-content: center;  /* Выровнять по центру */
+  padding-top: 200px;       /* Опустили контент вниз: с 100px до 200px */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.hero::before {
+  background-image: url('../Frame 6.png'); /* Fallback для старых браузеров */
+  background-image: url('../Frame 6.webp');
+  /* Позиция фона: [лево/право] [верх/низ]
+     center = по центру
+     left/right = сдвиг влево/вправо
+     top/bottom = сдвиг вверх/вниз
+     Можно использовать пиксели: 50px 100px или проценты: 50% 20% */
+  background-position: center top;
+  /* Примеры:
+     background-position: center center;     - по центру
+     background-position: left center;       - сдвиг влево
+     background-position: right center;      - сдвиг вправо
+     background-position: center 100px;      - сдвиг вниз на 100px
+     background-position: -50px center;      - сдвиг влево на 50px
+     background-position: 50px -30px;        - вправо 50px, вверх 30px */
+}
+
+/* Hero Navigation */
+.hero-nav {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 10;
+}
+
+.hero-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background: transparent;
+  border-radius: 14px;
+}
+
+.hero-nav a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: #2d5a3d;
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.hero-nav a:hover {
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(0,255,153,.8);
+}
+
+.hero-nav a.active {
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(0,255,153,.8);
+  background: transparent;
+}
+
+/* ============================================================================
+   6. ABOUT SECTION
+   ============================================================================ */
+#about::before {
+  background-image: url('../Frame 7.png'); /* Fallback */
+  background-image: url('../Frame 7.webp');
+  /* Позиция фона: [лево/право] [верх/низ]
+     Текущая: center center - по центру (для плавного перехода)
+     Измени значения для сдвига фона */
+  background-position: center center;
+  /* Примеры для About секции:
+     background-position: -100px center;     - сдвиг влево на 100px
+     background-position: 100px center;      - сдвиг вправо на 100px
+     background-position: center top;        - прижать к верху
+     background-position: center bottom;     - прижать к низу */
+}
+
+/* ============================================================================
+   7. SERVICES SECTION
+   ============================================================================ */
+#services::before {
+  background-image: url('../Frame 8.png'); /* Fallback */
+  background-image: url('../Frame 8.webp');
+  /* Позиция фона: [лево/право] [верх/низ]
+     Текущая: center (по центру) 40% (40% от верха)
+     Измени значения для сдвига фона */
+  background-position: center top;
+  /* Примеры для Services секции:
+     background-position: -50px 40%;         - сдвиг влево на 50px
+     background-position: 50px 40%;          - сдвиг вправо на 50px
+     background-position: left 40%;          - прижать к левому краю
+     background-position: right 40%;         - прижать к правому краю */
+}
+
+.services {
+  background: transparent;
+  border-top: none;
+}
+
+.services-bottom-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.services-bottom-icon img {
+  max-width: 220px;  /* Увеличили с 120px до 180px */
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 15px rgba(0,255,153,0.4));
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+.card{background:
+  linear-gradient(180deg, #0A0F0A, #050907);
+  border:1px solid rgba(128,128,128,.3);  /* Изменили на серый */
+  border-radius:40px;
+  padding:36px;
+  box-shadow:
+    0 28px 60px rgba(0,0,0,.7),
+    0 0 20px rgba(128,128,128,.1),  /* Серое свечение */
+    inset 0 0 0 1px rgba(255,255,255,.02);
+  transition:transform .4s ease, box-shadow .4s ease;
+  position:relative;
+  overflow:hidden}
+.card:hover{transform:translateY(-6px);box-shadow:0 34px 70px rgba(0,0,0,.6),0 0 44px rgba(128,128,128,.14), inset 0 0 0 1px rgba(255,255,255,.03)}
+/* glossy badge in the top-right corner */
+.card::before{content:'';position:absolute;top:24px;right:24px;left:auto;width:64px;height:64px;  /* Увеличили с 48px до 64px */
+  background:radial-gradient(120% 100% at 35% 25%, rgba(255,255,255,.08), rgba(255,255,255,.02) 55%),
+             linear-gradient(145deg, rgba(42,42,42,.6), rgba(26,26,26,.4) 75%);
+  border-radius:16px;
+  box-shadow:inset 0 8px 16px rgba(255,255,255,.05), 
+             inset 0 -8px 16px rgba(0,0,0,.2),
+             0 4px 12px rgba(0,0,0,.15);
+  outline:1px solid rgba(255,255,255,.04);
+  border:1px solid rgba(128,128,128,.15)}
+/* Убрано затемнение карточек для лучшей видимости фона */
+.card h3 {
+  margin-top: 64px;
+  color: var(--accent);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: .2px;
+}
+
+.card p {
+  color: #B0B0B0;
+  font-size: 15px;
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+
+/* ============================================================================
+   8. WHY US SECTION
+   ============================================================================ */
+#why::before {
+  background-image: url('../Frame 9.png'); /* Fallback */
+  background-image: url('../Frame 9.webp');
+  /* Позиция фона: [лево/право] [верх/низ]
+     Текущая: center (по центру) 60% (60% от верха)
+     Измени значения для сдвига фона */
+  background-position: center top;
+  /* Примеры для Why Us секции:
+     background-position: -80px 60%;         - сдвиг влево на 80px
+     background-position: 80px 60%;          - сдвиг вправо на 80px
+     background-position: center 50%;        - выше (50% от верха)
+     background-position: center 70%;        - ниже (70% от верха) */
+}
+
+.why {
+  overflow: hidden;
+  background: transparent;
+}
+#why {
+  min-height: 1080px;
+  padding: 80px 20px;
+  position: relative;
+}
+
+#why h2 {
+  font-size: 60px;
+  font-weight: 700;
+  color: white;
+  text-align: right;
+  margin: 0 0 60px 0;
+  letter-spacing: -2px;
+  line-height: 1.1;
+  white-space: nowrap;
+  position: relative;
+  z-index: 10;
+  transform: translateY(-50px) translateX(var(--why-title-transform-x)); /* Опустили вниз: с -150px до -50px */
+}
+
+.why-layout {
+  position: relative;
+  width: 100%;
+  height: 600px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.why-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.benefit-item {
+  position: absolute;
+  max-width: 350px;
+}
+
+/* ============================================================================
+   ПОЗИЦИОНИРОВАНИЕ БЛОКОВ - ЛЕГКО ИЗМЕНЯЕМОЕ
+   Для перемещения блоков вверх-вниз меняйте только значение top:
+   ============================================================================ */
+
+/* Блок 1: "Proprietary HFT infrastructure and algorithmic strategies" */
+.benefit-item[data-benefit="1"] {
+  top: var(--why-block-1-top);    /* Вертикальная позиция */
+  right: var(--why-block-1-right); /* Горизонтальная позиция */
+}
+
+/* Блок 2: "Team of traders, quants, and Web3 experts with years of experience" */
+.benefit-item[data-benefit="2"] {
+  top: var(--why-block-2-top);    /* Вертикальная позиция */
+  right: var(--why-block-2-right); /* Горизонтальная позиция */
+}
+
+/* Блок 3: "Reliable track record with top exchanges and projects" */
+.benefit-item[data-benefit="3"] {
+  top: var(--why-block-3-top);    /* Вертикальная позиция */
+  right: var(--why-block-3-right); /* Горизонтальная позиция */
+}
+
+/* Блок 4: "Tailor-made solutions for each partner" */
+.benefit-item[data-benefit="4"] {
+  top: var(--why-block-4-top);    /* Вертикальная позиция */
+  right: var(--why-block-4-right); /* Горизонтальная позиция */
+}
+
+/* Блок 5: "We combine the technology of a hedge fund with the flexibility of a boutique partner" */
+.benefit-item[data-benefit="5"] {
+  top: var(--why-block-5-top);    /* Вертикальная позиция */
+  right: var(--why-block-5-right); /* Горизонтальная позиция */
+  max-width: 380px;
+}
+
+.benefit-item p {
+  color: white;
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.benefit-item .accent-text {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+
+/* ============================================================================
+   9. RESOURCES/INSIGHTS SECTION
+   ============================================================================ */
+#partnerships::before {
+  background-image: url('../Frame 10.png'); /* Fallback */
+  background-image: url('../Frame 10.webp');
+  /* Позиция фона: [лево/право] [верх/низ]
+     Текущая: center (по центру) 80% (80% от верха)
+     Измени значения для сдвига фона */
+  background-position: center top;
+  /* Примеры для Resources/Insights секции:
+     background-position: -60px 80%;         - сдвиг влево на 60px
+     background-position: 60px 80%;          - сдвиг вправо на 60px
+     background-position: center bottom;     - прижать к низу
+     background-position: center 90%;        - ниже (90% от верха) */
+}
+
+.partnerships {
+  background: transparent;
+  border-top: none;
+}
+
+/* Resources/Insights section styles */
+.resources-layout {
+  text-align: center;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding-top: 0;  /* Убрали отступ сверху */
+}
+
+.resources-title {
+  font-size: 60px;  /* Увеличили с 48px */
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12px;  /* Уменьшили еще */
+}
+
+.resources-subtitle {
+  font-size: 18px;
+  color: var(--accent);
+  margin-bottom: 30px;  /* Уменьшили с 50px */
+  font-weight: 500;
+}
+
+.resources-content {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;  /* Уменьшили с 50px */
+  align-items: center;
+}
+
+/* Карточки Resources */
+.resource-card {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 32px;
+  background: #0A120D;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  min-height: 50px;
+  max-width: 600px;
+}
+
+
+.resource-card:hover {
+  transform: translateY(-4px);
+  box-shadow: none;
+  /* Убрали border-color так как рамки нет */
+}
+
+.resource-card-text {
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--fg);
+  text-align: center;
+  white-space: normal;  /* Разрешаем перенос текста */
+  word-wrap: break-word;  /* Перенос длинных слов */
+}
+
+
+.resource-highlight {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.resources-center {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.resources-center-image {
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+}
+
+.resources-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 60px;  /* Увеличили с 30px до 60px */
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 900px;
+}
+
+.resources-left,
+.resources-right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.resources-bottom-image {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+}
+
+.tiny {
+  font-size: 12px;
+  color: #7b7b7b;
+}
+
+/* ============================================================================
+   11. ANIMATIONS
+   ============================================================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ============================================================================
+   12. RESPONSIVE - АДАПТИВНОСТЬ
+   ============================================================================ */
+
+/* Средние экраны (1200px - 1919px) - масштабирование фона */
+@media (max-width: 1919px) and (min-width: 1200px) {
+  .section::before {
+    background-size: cover;
+  }
+}
+
+/* Планшеты и мобильные (до 1199px) */
+@media (max-width: 1199px) {
+  .section {
+    height: 100vh;
+    min-height: 100vh;
+  }
+  
+  .section::before {
+    background-size: cover;
+    background-position: center center;
+  }
+  
+  #why {
+    min-height: 100vh;
+  }
+}
+
+/* Мобильные устройства (до 900px) */
+@media (max-width: 900px){
+  .cards{grid-template-columns:1fr}
+  .title{font-size:36px}
+  .hero-nav{
+    top:15px;
+    right:15px;
+  }
+  .title-image {
+    max-width: 400px;
+  }
+  .cta-image {
+    max-width: 300px;
+  }
+  .about-us-image {
+    max-width: 600px;
+  }
+  
+  /* Упрощенные фоны для мобильных */
+  .hero::before { background-image: url('../Frame 6.webp'); }
+  #about::before { background-image: url('../Frame 7.webp'); }
+  #services::before { background-image: url('../Frame 8.webp'); }
+  #why::before { background-image: url('../Frame 9.webp'); }
+  #partnerships::before { background-image: url('../Frame 10.webp'); }
+  
+  /* Мобильные стили для Why Us */
+  
+  #why h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  .why-layout {
+    height: auto;
+  }
+  
+  .why-content {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  .benefit-item {
+    position: static !important;
+    max-width: 100%;
+    cursor: default;
+    text-align: center;
+    margin: 0 auto;
+  }
+  
+  .benefit-item p {
+    font-size: 14px;
+  }
+  .resources-content {
+    gap: 30px;
+  }
+  .resources-center-image {
+    max-width: 400px;
+  }
+  .resources-bottom {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 400px;
+  }
+  .resources-title {
+    font-size: 36px;
+  }
+  .resources-subtitle {
+    font-size: 16px;
+  }
+}
